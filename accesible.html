@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Pantalla 3 - Reconversión y Accesibilidad (Desktop)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra global para navegar entre las 3 interfaces -->
+  <nav class="global-nav" aria-label="Navegación entre pantallas de Conecta Empleo">
+    <div class="global-nav__brand">
+      <span>Conecta Empleo</span>
+      <span class="badge-ia">Prototipo UX/UI</span>
+    </div>
+    <div class="global-nav__links">
+      <a href="index.html" class="global-nav__link">1. Estudiantes (Móvil)</a>
+      <a href="profesionales.html" class="global-nav__link">2. Profesionales (Desktop)</a>
+      <a href="accesible.html" class="global-nav__link active">3. Reconversión (Accesible)</a>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal Desktop Accesible -->
+  <main class="accessible-container" id="contenidoAccesible">
+
+    <!-- Barra superior accesible (fiel al boceto) -->
+    <header class="a11y-toolbar" aria-label="Herramientas de accesibilidad y progreso">
+      <h1 style="font-size: 1.35rem; color: var(--color-secundario);">Conecta Empleo</h1>
+
+      <div class="step-indicator" aria-live="polite">
+        <span id="stepText">Paso 2 de 3</span>
+        <div class="step-bars" aria-hidden="true">
+          <span class="step-bar filled" id="barStep1"></span>
+          <span class="step-bar filled" id="barStep2"></span>
+          <span class="step-bar" id="barStep3"></span>
+        </div>
+      </div>
+
+      <div class="a11y-controls" role="group" aria-label="Controles de lectura accesible">
+        <button type="button" id="btnFontDec" class="btn btn-outline" aria-label="Disminuir tamaño de letra">A-</button>
+        <button type="button" id="btnFontInc" class="btn btn-outline" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" id="btnContrast" class="btn btn-outline" aria-pressed="false">Alto Contraste</button>
+        <button type="button" id="btnReadAloud" class="btn btn-secundario" aria-pressed="false">🔊 Leer en voz alta</button>
+      </div>
+    </header>
+
+    <!-- Sección Asistente IA de Reconversión -->
+    <section class="panel" style="margin-bottom: 1.25rem;" aria-labelledby="tituloAsistenteP3">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <h2 id="tituloAsistenteP3" style="margin-bottom: 0.2rem; border-bottom: none; padding-bottom: 0; font-size: 1.25rem;">
+            Asistente IA de Reconversión
+          </h2>
+          <span class="badge-ia">Simulación IA · Voz y Habilidades Transferibles</span>
+        </div>
+
+        <button type="button" id="btnMicP3" class="btn btn-outline" style="border-width: 2px;">
+          🎤 Hablar
+        </button>
+      </div>
+
+      <!-- Feedback de voz simulada -->
+      <div id="vozFeedbackP3" class="ia-panel-extra hidden" role="status" aria-live="polite">
+        🎤 <strong>Escuchando...</strong> Hemos detectado tu experiencia previa y la conectamos con puestos compatibles en logística y operaciones.
+      </div>
+
+      <p style="margin-top: 0.8rem; font-size: 0.98rem;">
+        Tus habilidades detectadas (pulsa <strong>×</strong> si deseas quitar alguna):
+      </p>
+
+      <!-- Etiquetas editables (Control del usuario) -->
+      <div class="skill-tags" id="skillTagsContainer" aria-label="Etiquetas de habilidades transferibles">
+        <span class="skill-tag" data-skill="Atención al cliente">
+          Atención al cliente
+          <button type="button" class="remove-skill" aria-label="Quitar habilidad Atención al cliente">×</button>
+        </span>
+        <span class="skill-tag" data-skill="Gestión de inventario">
+          Gestión de inventario
+          <button type="button" class="remove-skill" aria-label="Quitar habilidad Gestión de inventario">×</button>
+        </span>
+      </div>
+
+      <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+        <p id="skillsFeedback" style="font-size: 0.9rem; color: var(--color-texto-suave);">
+          Mostrando puestos compatibles con 2 habilidades transferibles.
+        </p>
+        <button type="button" id="btnRestoreSkills" class="btn btn-outline hidden" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">
+          ↺ Restaurar habilidades
+        </button>
+      </div>
+    </section>
+
+    <!-- Tarjeta principal de oferta accesible -->
+    <article class="panel" style="border-width: 2px;" aria-labelledby="tituloPuestoP3">
+      <h2 id="tituloPuestoP3" style="font-size: 1.35rem; margin-bottom: 0.75rem;">
+        Coordinador de Operaciones
+      </h2>
+
+      <p style="font-size: 1.05rem; margin-bottom: 0.75rem;">
+        Supervisa el ingreso y salida de productos, coordina entregas con clientes y registra existencias usando un sistema
+        <button type="button" id="btnGlossaryERP" class="glossary-trigger" aria-expanded="true" aria-controls="glossaryBoxERP">
+          ERP (?)
+        </button>
+        para mantener el almacén ordenado.
+      </p>
+
+      <!-- Cuadro de Glosario Sencillo -->
+      <div id="glossaryBoxERP" class="glossary-box" role="region" aria-label="Glosario sencillo de ERP">
+        <strong>Glosario sencillo:</strong> Programa para organizar inventarios, pedidos y tareas diarias de la empresa en un solo lugar.
+      </div>
+
+      <!-- Control del usuario: Ver texto original -->
+      <div style="margin-top: 1rem;">
+        <button type="button" id="btnVerOriginal" class="glossary-trigger" style="font-size: 0.96rem;" aria-expanded="false" aria-controls="textoOriginalBox">
+          Ver texto original
+        </button>
+
+        <div id="textoOriginalBox" class="ia-panel-extra hidden" style="margin-top: 0.6rem;">
+          <strong>Texto original publicado por la empresa:</strong>
+          <p style="margin-top: 0.3rem;">
+            "Se requiere Coordinador de Operaciones con capacidad de gestión de KPIs de abastecimiento, manejo de ERP corporativo y soporte a clientes B2B."
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Mensaje de confirmación de postulación guiada -->
+    <div id="bannerAyudaP3" class="confirm-banner hidden" style="margin-top: 1.15rem;" role="alert" aria-live="polite">
+      ✓ Postulación guiada lista (Paso 3 de 3): Un asesor y el sistema revisarán tus datos contigo antes del envío final.
+    </div>
+
+    <!-- Botones inferiores grandes -->
+    <footer class="a11y-footer-actions">
+      <button type="button" id="btnAnteriorP3" class="btn btn-outline">
+        ← Anterior
+      </button>
+      <button type="button" id="btnPostularAyuda" class="btn btn-acento">
+        Postular con ayuda →
+      </button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Pantalla 2 - Profesionales con experiencia (Desktop)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra global para navegar entre las 3 interfaces -->
+  <nav class="global-nav" aria-label="Navegación entre pantallas de Conecta Empleo">
+    <div class="global-nav__brand">
+      <span>Conecta Empleo</span>
+      <span class="badge-ia">Prototipo UX/UI</span>
+    </div>
+    <div class="global-nav__links">
+      <a href="index.html" class="global-nav__link">1. Estudiantes (Móvil)</a>
+      <a href="profesionales.html" class="global-nav__link active">2. Profesionales (Desktop)</a>
+      <a href="accesible.html" class="global-nav__link">3. Reconversión (Accesible)</a>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal Desktop -->
+  <main class="desktop-container">
+
+    <!-- Cabecera interna con pestañas (fiel al boceto) -->
+    <header class="sub-tabs" aria-label="Secciones para profesionales">
+      <div style="font-weight: 700; color: var(--color-secundario); font-size: 1.1rem;">
+        Conecta Empleo · Panel Profesional
+      </div>
+      <div class="sub-tabs__list" role="tablist">
+        <button type="button" class="sub-tab active" role="tab" data-pro-tab="empleos">Empleos</button>
+        <button type="button" class="sub-tab" role="tab" data-pro-tab="comparador" id="tabComparadorBtn">
+          Comparador (<span id="compareCount">2</span>)
+        </button>
+        <button type="button" class="sub-tab" role="tab" data-pro-tab="postulaciones">Postulaciones</button>
+        <button type="button" class="sub-tab" role="tab" data-pro-tab="privacidad">Privacidad</button>
+      </div>
+    </header>
+
+    <!-- Grilla de 3 columnas: Filtros/IA | Ofertas + Comparador | Estado + Privacidad -->
+    <div class="desktop-grid">
+
+      <!-- PANEL IZQUIERDO: Filtros y Control de IA -->
+      <aside class="panel" aria-labelledby="tituloFiltros">
+        <h2 id="tituloFiltros">Filtros</h2>
+
+        <div class="filter-group">
+          <label for="rangeSalario">
+            <span>Salario mínimo</span>
+            <span id="valSalario">S/ 6,500</span>
+          </label>
+          <input type="range" id="rangeSalario" min="3500" max="12000" step="500" value="6500">
+        </div>
+
+        <div class="filter-group">
+          <label for="rangeUbicacion">
+            <span>Ubicación (radio máx.)</span>
+            <span id="valUbicacion">15 km</span>
+          </label>
+          <input type="range" id="rangeUbicacion" min="5" max="50" step="5" value="15">
+        </div>
+
+        <hr style="border: none; border-top: 1.5px solid var(--color-dominante); margin: 1rem 0;">
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
+          <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Control de IA</h2>
+          <span class="badge-ia">Simulación IA</span>
+        </div>
+
+        <div class="toggle-row">
+          <label for="toggleIA"><strong>IA Activa</strong></label>
+          <label class="switch" aria-label="Activar o desactivar recomendaciones con IA">
+            <input type="checkbox" id="toggleIA" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <p id="iaStatusNote" style="font-size: 0.84rem; color: var(--color-texto-suave); margin-top: 0.35rem;">
+          Ordenando por afinidad con tu CV y verificando requisitos obligatorios.
+        </p>
+      </aside>
+
+      <!-- COLUMNA CENTRAL: Tarjetas de Oferta + Tabla Comparador -->
+      <section class="center-stack" aria-label="Ofertas laborales y comparador">
+
+        <!-- Tarjeta 1: Compatible -->
+        <article class="offer-card offer-card--compatible" id="cardOferta1">
+          <div class="offer-card__header">
+            <label class="compare-check">
+              <input type="checkbox" class="compare-checkbox" data-offer="offer1" checked>
+              <span>Comparar</span>
+            </label>
+            <span style="font-size: 0.84rem; color: var(--color-texto-suave);">TechSolutions Perú · Híbrido</span>
+          </div>
+
+          <h3 style="font-size: 1.1rem; color: var(--color-secundario);">
+            Líder Técnico de Sistemas
+          </h3>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.35rem;">
+            <span id="badgeMatch1" class="status-ok">✓ 94% Compatible - Cumples requisitos</span>
+            <button type="button" id="btnPostularPro" class="btn btn-acento">Postular</button>
+          </div>
+          <p id="msgPostularPro" class="hidden" style="margin-top: 0.5rem; font-size: 0.88rem; color: #065F46; font-weight: 600;">
+            ✓ Postulación enviada correctamente. Tu estado se actualizó en el panel derecho.
+          </p>
+        </article>
+
+        <!-- Tarjeta 2: Falta requisito indispensable (Prevención de errores) -->
+        <article class="offer-card offer-card--warning" id="cardOferta2">
+          <div class="offer-card__header">
+            <label class="compare-check">
+              <input type="checkbox" class="compare-checkbox" data-offer="offer2" checked>
+              <span>Comparar</span>
+            </label>
+            <span style="font-size: 0.84rem; color: var(--color-texto-suave);">Banco Andino · Remoto</span>
+          </div>
+
+          <h3 style="font-size: 1.1rem; color: var(--color-secundario);">
+            Arquitecto Cloud Senior
+          </h3>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.35rem;">
+            <span id="badgeMatch2" class="status-warn">⚠ Falta requisito indispensable</span>
+            <button type="button" class="btn btn-outline" disabled title="Requiere certificación obligatoria">
+              Revisar requisito
+            </button>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--color-texto-suave); margin-top: 0.35rem;">
+            Requisito faltante detectado antes de postular: Certificación AWS Solutions Architect Professional.
+          </p>
+        </article>
+
+        <!-- Tabla Comparador Multicriterio -->
+        <section class="panel" id="seccionComparador" aria-labelledby="tituloComparador">
+          <h2 id="tituloComparador">Comparador</h2>
+          <p id="comparadorEmptyMsg" class="hidden" style="font-size: 0.9rem; color: var(--color-texto-suave);">
+            Marca al menos una casilla "Comparar" arriba para visualizar la tabla comparativa.
+          </p>
+
+          <div style="overflow-x: auto;">
+            <table class="compare-table" id="tablaComparador">
+              <thead>
+                <tr>
+                  <th>Criterio</th>
+                  <th data-col="offer1">Líder Técnico de Sistemas</th>
+                  <th data-col="offer2">Arquitecto Cloud Senior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Salario</strong></td>
+                  <td data-col="offer1">S/ 8,500 – S/ 9,500</td>
+                  <td data-col="offer2">S/ 10,000 – S/ 11,500</td>
+                </tr>
+                <tr>
+                  <td><strong>Modalidad</strong></td>
+                  <td data-col="offer1">Híbrido (2 días oficina)</td>
+                  <td data-col="offer2">100% Remoto</td>
+                </tr>
+                <tr>
+                  <td><strong>Beneficios</strong></td>
+                  <td data-col="offer1">EPS 100%, bono anual, capacitaciones</td>
+                  <td data-col="offer2">EPS 80%, bono por desempeño</td>
+                </tr>
+                <tr>
+                  <td><strong>Crecimiento</strong></td>
+                  <td data-col="offer1">Línea a Gerencia TI en 18 meses</td>
+                  <td data-col="offer2">Especialización técnica internacional</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- PANEL DERECHO: Estado de Postulación y Privacidad de CV -->
+      <aside class="panel" id="panelDerechoPro" aria-label="Seguimiento y privacidad">
+        <h2>Estado:</h2>
+        <p style="font-size: 0.84rem; color: var(--color-texto-suave); margin-bottom: 0.6rem;">
+          Líder Técnico de Sistemas
+        </p>
+
+        <ol class="timeline" id="timelineEstado">
+          <li class="done">Postulado <small style="display:block; font-weight:400; color:var(--color-texto-suave);">Registrado hoy</small></li>
+          <li class="current">CV Visto <small style="display:block; font-weight:400; color:var(--color-texto-suave);">En revisión por RR.HH.</small></li>
+          <li>Entrevista <small style="display:block; font-weight:400; color:var(--color-texto-suave);">Pendiente de programación</small></li>
+        </ol>
+
+        <hr style="border: none; border-top: 1.5px solid var(--color-dominante); margin: 1rem 0;">
+
+        <h2 id="tituloPrivacidad">Privacidad de CV</h2>
+
+        <div class="toggle-row">
+          <label for="privVerificadas">Solo empresas verificadas</label>
+          <label class="switch" aria-label="Mostrar CV solo a empresas verificadas">
+            <input type="checkbox" id="privVerificadas" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <label for="privOcultarDatos">Ocultar datos sensibles</label>
+          <label class="switch" aria-label="Ocultar datos sensibles y referencias">
+            <input type="checkbox" id="privOcultarDatos" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <p id="privFeedback" style="font-size: 0.82rem; color: var(--color-secundario); background: var(--color-dominante); padding: 0.55rem; border-radius: 8px; margin-top: 0.5rem;">
+          🔒 Tu CV y documentos académicos solo son visibles para empresas verificadas.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Pantalla 1 - Estudiantes y Egresados (Móvil)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra global para navegar entre las 3 interfaces del examen -->
+  <nav class="global-nav" aria-label="Navegación entre pantallas de Conecta Empleo">
+    <div class="global-nav__brand">
+      <span>Conecta Empleo</span>
+      <span class="badge-ia">Prototipo UX/UI</span>
+    </div>
+    <div class="global-nav__links">
+      <a href="index.html" class="global-nav__link active">1. Estudiantes (Móvil)</a>
+      <a href="profesionales.html" class="global-nav__link">2. Profesionales (Desktop)</a>
+      <a href="accesible.html" class="global-nav__link">3. Reconversión (Accesible)</a>
+    </div>
+  </nav>
+
+  <!-- Escenario móvil fiel al boceto a mano de la Pantalla 1 -->
+  <main class="mobile-stage">
+    <section class="mobile-frame" aria-label="Interfaz móvil para estudiantes universitarios y recién egresados">
+      
+      <!-- Encabezado móvil -->
+      <header class="mobile-header">
+        <h1>Conecta Empleo</h1>
+        <button type="button" id="btnNotif" class="notif-btn" aria-label="Ver 2 notificaciones de fechas límite">
+          🔔
+          <span class="notif-badge" id="notifCount">2</span>
+        </button>
+      </header>
+
+      <!-- Cuerpo principal -->
+      <div class="mobile-body">
+
+        <!-- Panel desplegable de notificaciones (fechas límite) -->
+        <div id="notifDrawer" class="notif-drawer hidden" role="status">
+          <p><strong>⏰ Recordatorio 1:</strong> Practicante UX/UI cierra en 2 días.</p>
+          <p><strong>🎓 Recordatorio 2:</strong> Taller gratuito de SQL inicia mañana.</p>
+        </div>
+
+        <!-- Bloque de IA: Copiloto de Ruta -->
+        <article class="mobile-card ia-card" aria-labelledby="tituloCopiloto">
+          <div class="ia-card__header">
+            <div>
+              <h2 id="tituloCopiloto" class="ia-card__title">IA Copiloto de Ruta</h2>
+              <span class="badge-ia">Simulación IA</span>
+            </div>
+            <button type="button" id="btnMicP1" class="mic-btn" title="Consultar por voz" aria-label="Activar consulta por voz">
+              🎤
+            </button>
+          </div>
+
+          <p id="iaBrechaTexto" class="ia-card__text">
+            Faltan 2 habilidades: <strong>SQL</strong> y <strong>Power BI</strong>
+          </p>
+
+          <div class="ia-card__actions">
+            <button type="button" id="btnVerCursos" class="btn btn-outline">Ver cursos</button>
+            <button type="button" id="btnEditarMetas" class="btn btn-outline">Editar metas</button>
+          </div>
+
+          <!-- Feedback interactivo de voz -->
+          <div id="vozFeedbackP1" class="ia-panel-extra hidden" role="status">
+            🎤 <strong>Escuchando...</strong> Sugerencia detectada: <em>"Mostrar cursos cortos de SQL para principiantes"</em>.
+          </div>
+
+          <!-- Panel interactivo: Ver cursos -->
+          <div id="panelCursos" class="ia-panel-extra hidden">
+            <strong>Cursos recomendados para cerrar tu brecha:</strong>
+            <ul>
+              <li>Fundamentos de SQL práctico (6 h · Gratuito)</li>
+              <li>Dashboards iniciales con Power BI (8 h · Certificado)</li>
+            </ul>
+          </div>
+
+          <!-- Panel interactivo: Control del usuario (Editar metas) -->
+          <div id="panelMetas" class="ia-panel-extra hidden">
+            <label for="selectMeta"><strong>Control de meta profesional:</strong></label>
+            <div style="margin-top: 0.45rem; display: flex; gap: 0.4rem;">
+              <select id="selectMeta" style="flex: 1; padding: 0.4rem; border-radius: 6px; border: 1px solid #94A3B8;">
+                <option value="ux">Practicante UX/UI (SQL y Power BI)</option>
+                <option value="dev">Desarrollador Jr. (Git y APIs REST)</option>
+                <option value="data">Analista de Datos Jr. (Python y Estadística)</option>
+              </select>
+              <button type="button" id="btnGuardarMeta" class="btn btn-secundario" style="padding: 0.4rem 0.7rem; font-size: 0.82rem;">Aplicar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta principal de vacante -->
+        <article class="mobile-card" aria-labelledby="tituloVacante">
+          <div class="job-card__top">
+            <span class="deadline-tag">⏰ Cierra en 2 días</span>
+          </div>
+          <h2 id="tituloVacante" class="job-card__title">Practicante UX/UI</h2>
+          <p class="job-card__match">Perfil <strong>92% listo</strong> · Autocompletado con tu CV</p>
+
+          <button type="button" id="btnPostular1Clic" class="btn btn-acento btn-full">
+            Postular en 1 clic
+          </button>
+        </article>
+
+        <!-- Banner de confirmación inmediata (Visibilidad del estado y prevención de duplicados) -->
+        <div id="bannerConfirmacion" class="confirm-banner hidden" role="alert" aria-live="polite">
+          ✓ Postulación #402 confirmada
+          <small>Tu CV fue enviado una sola vez. No necesitas reenviarlo.</small>
+        </div>
+
+        <!-- Aviso de sección activa en la barra inferior -->
+        <div id="tabStatusP1" class="ia-panel-extra hidden" role="status"></div>
+      </div>
+
+      <!-- Barra de navegación inferior fija (4 iconos) -->
+      <nav class="mobile-bottom-nav" aria-label="Menú inferior de la aplicación móvil">
+        <button type="button" class="bottom-nav__item active" data-tab="Inicio">
+          <span class="bottom-nav__icon">🏠</span>
+          <span>Inicio</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-tab="Mi Ruta">
+          <span class="bottom-nav__icon">🗺️</span>
+          <span>Mi Ruta</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-tab="Guardados">
+          <span class="bottom-nav__icon">🔖</span>
+          <span>Guardados</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-tab="Perfil">
+          <span class="bottom-nav__icon">👤</span>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
